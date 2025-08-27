@@ -1,0 +1,264 @@
+/* RESET E BASE */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fdf6f1 0%, #fff8f0 100%);
+  color: #4a4a4a;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background-color: #c94f4f;
+  color: #fff;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+header a.voltar-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 22px;
+  background-color: #3498db;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+header a.voltar-btn:hover {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  max-width: 900px;
+  margin: 50px auto 60px;
+  padding: 0 20px;
+}
+
+/* ADMIN CONTAINER */
+.admin-container {
+  background: #fffaf7;
+  border-radius: 16px;
+  padding: 35px 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+.admin-container h2 {
+  text-align: center;
+  color: #c94f4f;
+  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-size: 1.7rem;
+}
+
+.admin-container h3 {
+  margin-top: 40px;
+  margin-bottom: 20px;
+  color: #a23939;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* INPUTS */
+input[type=text], input[type=password], select {
+  width: 100%;
+  padding: 14px 16px;
+  margin: 10px 0 20px;
+  border: 1px solid rgba(201,79,79,0.18);
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: #fff;
+}
+
+input[type=text]:focus, input[type=password]:focus, select:focus {
+  box-shadow: 0 0 12px rgba(201, 79, 79, 0.18);
+  border-color: #c94f4f;
+}
+
+/* BOTÕES - padrão (não ocupa 100% por default) */
+button {
+  background-color: #c94f4f;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  width: auto;              /* important: não estica por padrão */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(201,79,79,0.18);
+}
+
+/* Botões principais (os que ficam sozinhos no container): fazem 100% da largura */
+.admin-container > button,
+#login-form > button,
+#login-form button,
+.admin-container > .full-width,
+.admin-container > .btn-full {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 30px;
+  box-shadow: 0 8px 18px rgba(201,79,79,0.22);
+}
+
+/* Hover */
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+/* MENSAGENS */
+.error-msg {
+  color: #d9534f;
+  font-weight: 600;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.success-msg {
+  color: #28a745;
+  font-weight: 600;
+  margin-top: 12px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* LISTAS DE EDIÇÃO (usando GRID para controlar largura dos botões) */
+#edit-menu-list, #listaCategorias {
+  list-style: none;
+  padding: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 25px;
+  border: 1px solid rgba(201,79,79,0.14);
+  border-radius: 14px;
+  background: #fff3f0;
+}
+
+/* cada li: texto (1fr) + 2 botões de largura fixa/limitada */
+#edit-menu-list li,
+#listaCategorias li {
+  display: grid;
+  grid-template-columns: 1fr repeat(2, minmax(100px, 180px));
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  margin: 6px 0;
+  background: rgba(255,255,255,0.6);
+  border-radius: 10px;
+  color: #7f2b2b;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+/* garantir que texto/label ocupe a primeira célula (se for um node de texto, grid ainda coloca corretamente) */
+#edit-menu-list li > *:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* botões dentro das lists ocupam 100% da célula e têm radius menores */
+#edit-menu-list button,
+#listaCategorias button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+}
+
+/* cores diferenciadas (você pode ajustar) */
+#edit-menu-list button.edit,
+#listaCategorias button.edit {
+  background-color: #e06a6a;
+}
+
+#edit-menu-list button.remove,
+#listaCategorias button.remove {
+  background-color: #c94f4f;
+}
+
+#edit-menu-list button:hover,
+#listaCategorias button:hover {
+  transform: translateY(-1px);
+}
+
+/* FOOTER */
+footer {
+  background-color: #c94f4f;
+  color: #fff;
+  text-align: center;
+  padding: 20px 10px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.12);
+  user-select: none;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 720px) {
+  main { margin: 30px 12px 50px; }
+  header h1 { font-size: 1.4rem; }
+  .admin-container { padding: 22px; }
+
+  /* listas: empilha o conteúdo (texto + botões) */
+  #edit-menu-list li,
+  #listaCategorias li {
+    grid-template-columns: 1fr;
+  }
+
+  #edit-menu-list li > *:first-child { white-space: normal; } /* permite quebrar linha no texto */
+  #edit-menu-list button,
+  #listaCategorias button {
+    width: 100%;
+    margin-top: 6px;
+  }
+}
+
+/* ocultar elementos */
+.hidden { display: none !important; }

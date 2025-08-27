@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurante Santa Monica</title>
+  <link rel="stylesheet" href="site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Restaurante Santa Monica</h1>
+    <p>Aberto das 10h às 15h - Terça a Domingo</p>
+    <a href="admin.html" class="login-btn">Área do Admin</a>
+  </header>
+
+  <main>
+    <section class="filtros">
+      <input type="text" id="search" placeholder="Buscar prato..." />
+      <select id="categoria-filter">
+        <option value="all">Todas as categorias</option>
+      </select>
+    </section>
+
+    <section class="cardapio">
+      <h2>Cardápio do Dia</h2>
+      <ul id="menu-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+     Restaurante — Todos os direitos reservados
+  </footer>
+
+  <!-- Modal Detalhes -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="close-modal">&times;</span>
+      <img id="modal-img" src="" alt="">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
